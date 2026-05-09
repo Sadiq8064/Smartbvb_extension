@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Smartbvb",
+  "version": "1.0",
+  "description": "Auto-fills SRN, DOB, and solves the login captcha.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://parents.kletech.ac.in/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://parents.kletech.ac.in/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["inject.js"],
+      "matches": ["https://parents.kletech.ac.in/*"]
+    }
+  ]
+}

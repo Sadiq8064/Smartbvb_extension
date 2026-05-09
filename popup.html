@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      width: 320px;
+      padding: 24px;
+      background-color: #0a0a0a;
+      color: #e0e0e0;
+      margin: 0;
+    }
+    h2 {
+      font-size: 26px;
+      margin-top: 0;
+      color: #ffffff;
+      text-align: center;
+      margin-bottom: 8px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      background: -webkit-linear-gradient(#fff, #666);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle {
+      text-align: center;
+      font-size: 11px;
+      color: #888;
+      margin-bottom: 24px;
+      line-height: 1.5;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #222;
+    }
+    label {
+      font-size: 11px;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 8px;
+      margin-top: 15px;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    input[type="text"], select {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 5px;
+      background-color: #141414;
+      border: 1px solid #333;
+      border-radius: 8px;
+      box-sizing: border-box;
+      font-size: 14px;
+      color: #fff;
+      transition: all 0.3s ease;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    select {
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 16px;
+      padding-right: 30px;
+    }
+    input[type="text"]:focus, select:focus {
+      outline: none;
+      border-color: #666;
+      background-color: #1a1a1a;
+      box-shadow: 0 0 0 2px rgba(255,255,255,0.05);
+    }
+    .date-row {
+      display: flex;
+      gap: 10px;
+    }
+    .date-row select {
+      flex: 1;
+      text-align: center;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 25px;
+      background: linear-gradient(135deg, #2a2a2a, #111);
+      color: white;
+      border: 1px solid #333;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    }
+    button:hover {
+      background: linear-gradient(135deg, #3a3a3a, #1a1a1a);
+      border-color: #555;
+      transform: translateY(-1px);
+    }
+    button:active {
+      transform: translateY(1px);
+    }
+    #status {
+      margin-top: 15px;
+      font-size: 13px;
+      color: #4ade80;
+      text-align: center;
+      font-weight: 500;
+      height: 15px;
+    }
+    .footer {
+      margin-top: 25px;
+      text-align: center;
+      font-size: 11px;
+      color: #666;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .footer a {
+      color: #888;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.3s;
+    }
+    .footer a:hover {
+      color: #fff;
+    }
+    .linkedin-icon {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+  </style>
+</head>
+<body>
+  <h2>SmartBVB</h2>
+  <div class="subtitle">
+    Instantly auto-fills login & solves captcha.
+  </div>
+  
+  <label for="usn">USN / SRN</label>
+  <input type="text" id="usn" placeholder="e.g. 01FE20BCS000">
+  
+  <label>Date of Birth</label>
+  <div class="date-row">
+    <select id="dd">
+      <option value="" disabled selected>DD</option>
+    </select>
+    <select id="mm">
+      <option value="" disabled selected>MM</option>
+    </select>
+    <select id="yyyy">
+      <option value="" disabled selected>YYYY</option>
+    </select>
+  </div>
+  
+  <button id="saveBtn">Save Details</button>
+  <div id="status"></div>
+
+  <div class="footer">
+    <div style="color: #4ade80; margin-bottom: 6px;">Data stays 100% locally on your device.</div>
+    <span>Developed by <strong>Mohammad Sadiq</strong></span>
+    <a href="https://www.linkedin.com/in/mohammad-sadiq-676bbb224" target="_blank">
+      <svg class="linkedin-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+      </svg>
+      Connect on LinkedIn
+    </a>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
